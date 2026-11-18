@@ -1,32 +1,18 @@
 [gd_scene format=3 uid="uid://bj6bxecuxvrm7"]
 
 [ext_resource type="Script" uid="uid://coa2t1h7wtuuu" path="res://scenes/player.gd" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://bev202d6qfuw2" path="res://assets/Sprite-0002.png" id="2_g2els"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_epllh"]
-size = Vector2(20, 40)
+size = Vector2(14, 40)
 
 [node name="Player" type="CharacterBody2D" unique_id=1449039588]
 script = ExtResource("1_3vyb7")
 
-[node name="Placeholder" type="ColorRect" parent="." unique_id=703291052]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -10.0
-offset_top = -20.0
-offset_right = 10.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Face" type="ColorRect" parent="Placeholder" unique_id=1490249597]
-layout_mode = 0
-offset_left = 20.0
-offset_top = 3.0
-offset_right = 25.0
-offset_bottom = 10.0
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=912911701]
+texture_filter = 1
+scale = Vector2(1, 1.25)
+texture = ExtResource("2_g2els")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1224779038]
 shape = SubResource("RectangleShape2D_epllh")

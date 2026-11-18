@@ -14,3 +14,4 @@ color = Color(0.380189, 0.380189, 0.38018897, 1)
 metadata/_edit_lock_ = true
 
 [node name="Player" parent="." unique_id=1449039588 instance=ExtResource("1_e05a3")]
+position = Vector2(546, 291)
