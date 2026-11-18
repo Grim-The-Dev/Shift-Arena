@@ -2,6 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://bj6bxecuxvrm7" path="res://scenes/player.tscn" id="1_e05a3"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ypoqg"]
+size = Vector2(1152, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3cljd"]
+size = Vector2(20, 648)
+
 [node name="Arena" type="Node" unique_id=1267951707]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1713201079]
@@ -15,3 +21,35 @@ metadata/_edit_lock_ = true
 
 [node name="Player" parent="." unique_id=1449039588 instance=ExtResource("1_e05a3")]
 position = Vector2(546, 291)
+
+[node name="TopBorder" type="RigidBody2D" parent="." unique_id=165280529]
+position = Vector2(576, -10)
+gravity_scale = 0.0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopBorder" unique_id=1686152169]
+shape = SubResource("RectangleShape2D_ypoqg")
+
+[node name="BottomBorder" type="RigidBody2D" parent="." unique_id=480247741]
+position = Vector2(576, 659)
+gravity_scale = 0.0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomBorder" unique_id=958207868]
+shape = SubResource("RectangleShape2D_ypoqg")
+
+[node name="LeftBorder" type="RigidBody2D" parent="." unique_id=888039600]
+position = Vector2(-10, 324)
+gravity_scale = 0.0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftBorder" unique_id=1448172262]
+shape = SubResource("RectangleShape2D_3cljd")
+
+[node name="RighrBorder" type="RigidBody2D" parent="." unique_id=528236083]
+position = Vector2(1162, 324)
+gravity_scale = 0.0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RighrBorder" unique_id=1620502606]
+shape = SubResource("RectangleShape2D_3cljd")
