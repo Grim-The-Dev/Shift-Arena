@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://bj6bxecuxvrm7"]
 
+[ext_resource type="Script" uid="uid://coa2t1h7wtuuu" path="res://scenes/player.gd" id="1_3vyb7"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_epllh"]
 size = Vector2(20, 40)
 
 [node name="Player" type="CharacterBody2D" unique_id=1449039588]
+script = ExtResource("1_3vyb7")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=703291052]
 anchors_preset = 8
