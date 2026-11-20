@@ -6,6 +6,8 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_epllh"]
 size = Vector2(14, 40)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ypoqg"]
+
 [node name="Player" type="CharacterBody2D" unique_id=1449039588]
 script = ExtResource("1_3vyb7")
 
@@ -16,3 +18,31 @@ texture = ExtResource("2_g2els")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1224779038]
 shape = SubResource("RectangleShape2D_epllh")
+
+[node name="SwordSlash" type="Node2D" parent="." unique_id=125279036]
+position = Vector2(27, 0)
+metadata/_edit_group_ = true
+
+[node name="ColorRect" type="ColorRect" parent="SwordSlash" unique_id=551503713]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Area2D" type="Area2D" parent="SwordSlash" unique_id=1161921014]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SwordSlash/Area2D" unique_id=2057651022]
+shape = SubResource("RectangleShape2D_ypoqg")
+
+[node name="SlashTimer" type="Timer" parent="." unique_id=686154663]
+wait_time = 0.1
+one_shot = true
+
+[connection signal="timeout" from="SlashTimer" to="." method="_on_slash_timer_timeout"]
