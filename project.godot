@@ -15,6 +15,10 @@ run/main_scene="uid://b4pl7wl2pmvt2"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Global="*uid://kijhdqxd0vjg"
+
 [display]
 
 window/stretch/mode="canvas_items"
