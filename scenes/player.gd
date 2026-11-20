@@ -85,6 +85,7 @@ func use_weapon(attack_type: Global.AttackType):
 			
 			arrowfire.position = arrow_position
 			arrowfire.arrow_direction = arrow_direction
+			arrowfire.hit.connect(do_damage)
 			
 			add_child(arrowfire)
 		
