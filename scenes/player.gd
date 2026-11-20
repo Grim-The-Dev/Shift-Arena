@@ -3,17 +3,24 @@ extends CharacterBody2D
 @export var SPEED = 6000
 @export var SwordScene: PackedScene
 @export var BowScene: PackedScene
+@export var ArrowScene: PackedScene
 
 const LEFT_DIR = Vector2(-1.0, 0.0)
 const RIGHT_DIR = Vector2(1.0, 0.0)
 const UP_DIR = Vector2(0.0, -1.0)
 const DOWN_DIR = Vector2(0.0, 1.0)
 
+var current_weapon
 var can_attack = true
 var attack_position: Vector2
+var arrow_position: Vector2
+var arrow_direction: Vector2
 
 func _ready() -> void:
 	attack_position = $Markers/Right.position
+	arrow_position = $ArrowFireMarkers/Right.position
+	current_weapon = Global.AttackType.Sword
+	arrow_direction = Vector2(1, 0)
 
 func _physics_process(delta):
 	
@@ -23,18 +30,35 @@ func _physics_process(delta):
 	if input_direction == LEFT_DIR:
 		$Sprite2D.flip_h = true
 		attack_position = $Markers/Left.position
+		arrow_position = $ArrowFireMarkers/Left.position
+		arrow_direction = Vector2(-1, 0)
 	if input_direction == RIGHT_DIR:
 		$Sprite2D.flip_h = false
 		attack_position = $Markers/Right.position
+		arrow_position = $ArrowFireMarkers/Right.position
+		arrow_direction = Vector2(1, 0)
 	if input_direction == UP_DIR:
 		$Sprite2D.flip_v = false
 		attack_position = $Markers/Up.position
+		arrow_position = $ArrowFireMarkers/Up.position
+		arrow_direction = Vector2(0, -1)
 	if input_direction == DOWN_DIR:
 		$Sprite2D.flip_v = true
 		attack_position = $Markers/Down.position
+		arrow_position = $ArrowFireMarkers/Down.position
+		arrow_direction = Vector2(0, 1)
 	
 	move_and_slide()
-	use_weapon(Global.AttackType.Sword)
+	change_weapon()
+	use_weapon(current_weapon)
+
+
+func change_weapon():
+	if Input.is_action_just_pressed("change_weapon") and can_attack:
+		if current_weapon == Global.AttackType.Sword:
+			current_weapon = Global.AttackType.Bow
+		elif current_weapon == Global.AttackType.Bow:
+			current_weapon = Global.AttackType.Sword
 
 
 func use_weapon(attack_type: Global.AttackType):
@@ -50,6 +74,20 @@ func use_weapon(attack_type: Global.AttackType):
 			
 			add_child(swordslash)
 		
+		elif attack_type == Global.AttackType.Bow:
+			var bowfire = BowScene.instantiate()
+			
+			bowfire.position = attack_position
+			
+			add_child(bowfire)
+			
+			var arrowfire = ArrowScene.instantiate()
+			
+			arrowfire.position = arrow_position
+			arrowfire.arrow_direction = arrow_direction
+			
+			add_child(arrowfire)
+		
 		can_attack = false
 
 
@@ -60,5 +98,7 @@ func do_damage():
 func _on_attack_timer_timeout() -> void:
 	if SwordScene != null:
 		get_tree().call_group("sword_slashes", "queue_free")
+	if BowScene != null:
+		get_tree().call_group("bows", "queue_free")
 	
 	can_attack = true

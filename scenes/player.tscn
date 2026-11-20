@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://coa2t1h7wtuuu" path="res://scenes/player.gd" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://bev202d6qfuw2" path="res://assets/Sprite-0002.png" id="2_g2els"]
 [ext_resource type="PackedScene" uid="uid://bwnisoeja178e" path="res://scenes/sword_slash.tscn" id="2_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://brm3vca4xkgkh" path="res://scenes/bow.tscn" id="3_dqkch"]
+[ext_resource type="PackedScene" uid="uid://r77kcbmfik0m" path="res://scenes/arrow.tscn" id="4_qlg0r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_epllh"]
 size = Vector2(14, 40)
@@ -10,16 +12,24 @@ size = Vector2(14, 40)
 [node name="Player" type="CharacterBody2D" unique_id=1449039588]
 script = ExtResource("1_3vyb7")
 SwordScene = ExtResource("2_qhqgy")
+BowScene = ExtResource("3_dqkch")
+ArrowScene = ExtResource("4_qlg0r")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=912911701]
 texture_filter = 1
 scale = Vector2(1, 1.25)
 texture = ExtResource("2_g2els")
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1224779038]
 shape = SubResource("RectangleShape2D_epllh")
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
 
 [node name="Markers" type="Node2D" parent="." unique_id=210153143]
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
 
 [node name="Left" type="Marker2D" parent="Markers" unique_id=1889180259]
 position = Vector2(-27, 0)
@@ -32,6 +42,22 @@ position = Vector2(0, -37)
 
 [node name="Down" type="Marker2D" parent="Markers" unique_id=570923115]
 position = Vector2(0, 37)
+
+[node name="ArrowFireMarkers" type="Node2D" parent="." unique_id=1535450429]
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="Left" type="Marker2D" parent="ArrowFireMarkers" unique_id=802387799]
+position = Vector2(-57, 0)
+
+[node name="Right" type="Marker2D" parent="ArrowFireMarkers" unique_id=1889281137]
+position = Vector2(57, 0)
+
+[node name="Up" type="Marker2D" parent="ArrowFireMarkers" unique_id=2008355296]
+position = Vector2(0, -67)
+
+[node name="Down" type="Marker2D" parent="ArrowFireMarkers" unique_id=1327801057]
+position = Vector2(0, 67)
 
 [node name="AttackTimer" type="Timer" parent="." unique_id=1379827702]
 wait_time = 0.2

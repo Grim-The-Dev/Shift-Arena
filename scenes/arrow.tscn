@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://r77kcbmfik0m"]
+
+[ext_resource type="Script" uid="uid://cfdpomftg0y0p" path="res://scenes/arrow.gd" id="1_umosx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q11uu"]
+size = Vector2(20, 10)
+
+[node name="Arrow" type="Node2D" unique_id=1729697190 groups=["arrows"]]
+script = ExtResource("1_umosx")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=301028535]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -5.0
+offset_right = 10.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1087784623]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=314206106]
+shape = SubResource("RectangleShape2D_q11uu")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
