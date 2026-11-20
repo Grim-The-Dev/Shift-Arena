@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b4pl7wl2pmvt2"]
 
 [ext_resource type="PackedScene" uid="uid://bj6bxecuxvrm7" path="res://scenes/player.tscn" id="1_e05a3"]
+[ext_resource type="Texture2D" uid="uid://5p6fsnfydubr" path="res://assets/Legend_of_Zink_Asset_Pack/Props/PNG/sprBluePot.png" id="2_wl4x5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ypoqg"]
 size = Vector2(1152, 20)
@@ -63,18 +64,10 @@ shape = SubResource("RectangleShape2D_3cljd")
 position = Vector2(683.6777, 267.41525)
 gravity_scale = 0.0
 
-[node name="ColorRect" type="ColorRect" parent="RigidBody2D" unique_id=366084011]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -10.322327
-offset_top = -9.584747
-offset_right = 10.322327
-offset_bottom = 9.584747
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=358520767]
+texture_filter = 1
+scale = Vector2(1.2902908, 1.3019066)
+texture = ExtResource("2_wl4x5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=999871085]
 shape = SubResource("RectangleShape2D_epllh")

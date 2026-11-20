@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" uid="uid://coa2t1h7wtuuu" path="res://scenes/player.gd" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://bev202d6qfuw2" path="res://assets/Sprite-0002.png" id="2_g2els"]
+[ext_resource type="PackedScene" uid="uid://bwnisoeja178e" path="res://scenes/sword_slash.tscn" id="2_qhqgy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_epllh"]
 size = Vector2(14, 40)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ypoqg"]
-
 [node name="Player" type="CharacterBody2D" unique_id=1449039588]
 script = ExtResource("1_3vyb7")
+SwordScene = ExtResource("2_qhqgy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=912911701]
 texture_filter = 1
@@ -19,30 +19,22 @@ texture = ExtResource("2_g2els")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1224779038]
 shape = SubResource("RectangleShape2D_epllh")
 
-[node name="SwordSlash" type="Node2D" parent="." unique_id=125279036]
+[node name="Markers" type="Node2D" parent="." unique_id=210153143]
+
+[node name="Left" type="Marker2D" parent="Markers" unique_id=1889180259]
+position = Vector2(-27, 0)
+
+[node name="Right" type="Marker2D" parent="Markers" unique_id=1009004114]
 position = Vector2(27, 0)
-metadata/_edit_group_ = true
 
-[node name="ColorRect" type="ColorRect" parent="SwordSlash" unique_id=551503713]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -10.0
-offset_top = -10.0
-offset_right = 10.0
-offset_bottom = 10.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Up" type="Marker2D" parent="Markers" unique_id=1019170606]
+position = Vector2(0, -37)
 
-[node name="Area2D" type="Area2D" parent="SwordSlash" unique_id=1161921014]
+[node name="Down" type="Marker2D" parent="Markers" unique_id=570923115]
+position = Vector2(0, 37)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SwordSlash/Area2D" unique_id=2057651022]
-shape = SubResource("RectangleShape2D_ypoqg")
-
-[node name="SlashTimer" type="Timer" parent="." unique_id=686154663]
-wait_time = 0.1
+[node name="AttackTimer" type="Timer" parent="." unique_id=1379827702]
+wait_time = 0.2
 one_shot = true
 
-[connection signal="timeout" from="SlashTimer" to="." method="_on_slash_timer_timeout"]
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
