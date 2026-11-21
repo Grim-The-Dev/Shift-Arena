@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bj6bxecuxvrm7" path="res://scenes/player.tscn" id="1_e05a3"]
 [ext_resource type="Texture2D" uid="uid://5p6fsnfydubr" path="res://assets/Legend_of_Zink_Asset_Pack/Props/PNG/sprBluePot.png" id="2_wl4x5"]
+[ext_resource type="PackedScene" uid="uid://cnt1yyiuv6nr1" path="res://scenes/slime.tscn" id="3_olpmc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ypoqg"]
 size = Vector2(1152, 20)
@@ -52,22 +53,27 @@ metadata/_edit_group_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LeftBorder" unique_id=1448172262]
 shape = SubResource("RectangleShape2D_3cljd")
 
-[node name="RighrBorder" type="RigidBody2D" parent="." unique_id=528236083]
+[node name="RightBorder" type="RigidBody2D" parent="." unique_id=528236083]
 position = Vector2(1162, 324)
 gravity_scale = 0.0
 metadata/_edit_group_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RighrBorder" unique_id=1620502606]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightBorder" unique_id=1620502606]
 shape = SubResource("RectangleShape2D_3cljd")
 
-[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=2082480153]
+[node name="TestPot" type="RigidBody2D" parent="." unique_id=2082480153]
 position = Vector2(683.6777, 267.41525)
+collision_layer = 2
+collision_mask = 0
 gravity_scale = 0.0
 
-[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=358520767]
+[node name="Sprite2D" type="Sprite2D" parent="TestPot" unique_id=358520767]
 texture_filter = 1
 scale = Vector2(1.2902908, 1.3019066)
 texture = ExtResource("2_wl4x5")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=999871085]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestPot" unique_id=999871085]
 shape = SubResource("RectangleShape2D_epllh")
+
+[node name="Slime" parent="." unique_id=244693939 instance=ExtResource("3_olpmc")]
+position = Vector2(736, 390)
