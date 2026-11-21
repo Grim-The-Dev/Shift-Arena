@@ -70,7 +70,7 @@ func use_weapon(attack_type: Global.AttackType):
 			
 			swordslash.position = attack_position
 			
-			swordslash.hit.connect(do_damage)
+			#swordslash.hit.connect(do_damage)
 			
 			add_child(swordslash)
 		
@@ -85,15 +85,15 @@ func use_weapon(attack_type: Global.AttackType):
 			
 			arrowfire.position = arrow_position
 			arrowfire.arrow_direction = arrow_direction
-			arrowfire.hit.connect(do_damage)
+			#arrowfire.hit.connect(do_damage)
 			
 			add_child(arrowfire)
 		
 		can_attack = false
 
-
-func do_damage():
-	print("hit")
+#
+#func do_damage():
+	#print("hit")
 
 
 func _on_attack_timer_timeout() -> void:

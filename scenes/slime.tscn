@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://dj6vhopwxa5i" path="res://scenes/slime.gd" id="1_371uh"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_epllh"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q11uu"]
 size = Vector2(40, 40)
 
-[node name="Slime" type="Node2D" unique_id=244693939]
+[node name="Slime" type="CharacterBody2D" unique_id=1331450628 groups=["enemy"]]
 script = ExtResource("1_371uh")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=321101003]
@@ -22,14 +22,10 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.49019608, 1, 0, 1)
 
-[node name="Area2D" type="Area2D" parent="." unique_id=2114041755]
-collision_layer = 2
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1866631172]
-shape = SubResource("RectangleShape2D_epllh")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1409338952]
+shape = SubResource("RectangleShape2D_q11uu")
 
 [node name="InvFrameTimer" type="Timer" parent="." unique_id=897874044]
 one_shot = true
 
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="timeout" from="InvFrameTimer" to="." method="_on_inv_frame_timer_timeout"]

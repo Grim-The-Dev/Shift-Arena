@@ -1,17 +1,20 @@
-extends Node2D
+extends CharacterBody2D
 
-var health = 20
+var health = 20.0
 var can_damage: bool
 
 func _ready() -> void:
+	add_to_group("enemy")
 	can_damage = true
 
 
-func _on_area_2d_body_entered(_body: Node2D) -> void:
+func take_damage(weapon_damage: float):
 	if can_damage:
-		health -= 10
 		can_damage = false
 		$InvFrameTimer.start()
+		health -= weapon_damage
+		if health <= 0:
+			queue_free()
 
 
 func _on_inv_frame_timer_timeout() -> void:
