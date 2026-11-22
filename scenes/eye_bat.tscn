@@ -6,6 +6,7 @@
 size = Vector2(40, 40)
 
 [node name="EyeBat" type="CharacterBody2D" unique_id=1640642918]
+collision_layer = 2
 script = ExtResource("1_qcj2f")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1417696687]

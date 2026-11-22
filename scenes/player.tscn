@@ -10,6 +10,7 @@
 size = Vector2(14, 40)
 
 [node name="Player" type="CharacterBody2D" unique_id=1449039588]
+collision_mask = 3
 script = ExtResource("1_3vyb7")
 SwordScene = ExtResource("2_qhqgy")
 BowScene = ExtResource("3_dqkch")

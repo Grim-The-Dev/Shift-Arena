@@ -4,10 +4,21 @@ extends CharacterBody2D
 
 var health = 20.0
 var can_damage: bool
+var speed = 10000
+var player_node: Node
 
 func _ready() -> void:
 	add_to_group("enemy")
 	can_damage = true
+	player_node = $"../Player"
+
+
+func _physics_process(delta: float) -> void:
+	var player_pos = player_node.position
+	var target_pos = (player_pos - position).normalized()
+	velocity = target_pos * speed * delta
+	#look_at(target_pos)
+	move_and_slide()
 
 
 func take_damage(weapon_damage: float, weapon_type: Global.AttackType):
