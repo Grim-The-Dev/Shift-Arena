@@ -4,7 +4,7 @@ extends CharacterBody2D
 
 var health = 20.0
 var can_damage: bool
-var speed = 10000
+@export var SPEED = 10000
 var player_node: Node
 
 func _ready() -> void:
@@ -16,7 +16,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	var player_pos = player_node.position
 	var target_pos = (player_pos - position).normalized()
-	velocity = target_pos * speed * delta
+	velocity = target_pos * SPEED * delta
 	#look_at(target_pos)
 	move_and_slide()
 
