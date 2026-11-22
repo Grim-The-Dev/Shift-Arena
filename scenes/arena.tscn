@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bj6bxecuxvrm7" path="res://scenes/player.tscn" id="1_e05a3"]
 [ext_resource type="Texture2D" uid="uid://5p6fsnfydubr" path="res://assets/Legend_of_Zink_Asset_Pack/Props/PNG/sprBluePot.png" id="2_wl4x5"]
 [ext_resource type="PackedScene" uid="uid://cnt1yyiuv6nr1" path="res://scenes/slime.tscn" id="3_olpmc"]
+[ext_resource type="PackedScene" uid="uid://bh8uxwbagidn4" path="res://scenes/eye_bat.tscn" id="4_xdvfk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ypoqg"]
 size = Vector2(1152, 20)
@@ -77,3 +78,6 @@ shape = SubResource("RectangleShape2D_epllh")
 
 [node name="Slime" parent="." unique_id=244693939 instance=ExtResource("3_olpmc")]
 position = Vector2(736, 390)
+
+[node name="EyeBat" parent="." unique_id=1640642918 instance=ExtResource("4_xdvfk")]
+position = Vector2(305, 291)

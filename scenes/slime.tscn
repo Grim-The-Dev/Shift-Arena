@@ -5,7 +5,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q11uu"]
 size = Vector2(40, 40)
 
-[node name="Slime" type="CharacterBody2D" unique_id=1331450628 groups=["enemy"]]
+[node name="Slime" type="CharacterBody2D" unique_id=1331450628]
 script = ExtResource("1_371uh")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=321101003]

@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+# Slime enemy code
+
 var health = 20.0
 var can_damage: bool
 
