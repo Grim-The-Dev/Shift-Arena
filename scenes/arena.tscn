@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://b4pl7wl2pmvt2"]
 
 [ext_resource type="PackedScene" uid="uid://bj6bxecuxvrm7" path="res://scenes/player.tscn" id="1_e05a3"]
-[ext_resource type="Texture2D" uid="uid://5p6fsnfydubr" path="res://assets/Legend_of_Zink_Asset_Pack/Props/PNG/sprBluePot.png" id="2_wl4x5"]
 [ext_resource type="PackedScene" uid="uid://cnt1yyiuv6nr1" path="res://scenes/slime.tscn" id="3_olpmc"]
 [ext_resource type="PackedScene" uid="uid://bh8uxwbagidn4" path="res://scenes/eye_bat.tscn" id="4_xdvfk"]
 
@@ -11,9 +10,6 @@ size = Vector2(1152, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3cljd"]
 size = Vector2(20, 648)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_epllh"]
-size = Vector2(20.644653, 20)
-
 [node name="Arena" type="Node" unique_id=1267951707]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1713201079]
@@ -22,13 +18,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.380189, 0.380189, 0.38018897, 1)
+color = Color(0.22323924, 0.3816131, 0.41795823, 1)
 metadata/_edit_lock_ = true
 
 [node name="Player" parent="." unique_id=1449039588 instance=ExtResource("1_e05a3")]
 position = Vector2(546, 291)
-
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1236258968]
 
 [node name="TopBorder" type="RigidBody2D" parent="." unique_id=165280529]
 position = Vector2(576, -10)
@@ -61,20 +55,6 @@ metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightBorder" unique_id=1620502606]
 shape = SubResource("RectangleShape2D_3cljd")
-
-[node name="TestPot" type="RigidBody2D" parent="." unique_id=2082480153]
-position = Vector2(683.6777, 267.41525)
-collision_layer = 2
-collision_mask = 0
-gravity_scale = 0.0
-
-[node name="Sprite2D" type="Sprite2D" parent="TestPot" unique_id=358520767]
-texture_filter = 1
-scale = Vector2(1.2902908, 1.3019066)
-texture = ExtResource("2_wl4x5")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TestPot" unique_id=999871085]
-shape = SubResource("RectangleShape2D_epllh")
 
 [node name="Slime" parent="." unique_id=244693939 instance=ExtResource("3_olpmc")]
 position = Vector2(736, 390)

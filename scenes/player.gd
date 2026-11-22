@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var SPEED = 6000
+@export var SPEED = 25000
 @export var SwordScene: PackedScene
 @export var BowScene: PackedScene
 @export var ArrowScene: PackedScene
