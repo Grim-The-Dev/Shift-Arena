@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://b4pl7wl2pmvt2"]
 
 [ext_resource type="PackedScene" uid="uid://bj6bxecuxvrm7" path="res://scenes/player.tscn" id="1_e05a3"]
-[ext_resource type="PackedScene" uid="uid://cnt1yyiuv6nr1" path="res://scenes/slime.tscn" id="3_olpmc"]
-[ext_resource type="PackedScene" uid="uid://bh8uxwbagidn4" path="res://scenes/eye_bat.tscn" id="4_xdvfk"]
+[ext_resource type="Script" uid="uid://cudrknk6cmygt" path="res://scenes/arena.gd" id="1_wl4x5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ypoqg"]
 size = Vector2(1152, 20)
@@ -11,6 +10,7 @@ size = Vector2(1152, 20)
 size = Vector2(20, 648)
 
 [node name="Arena" type="Node" unique_id=1267951707]
+script = ExtResource("1_wl4x5")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1713201079]
 anchors_preset = 15
@@ -22,7 +22,7 @@ color = Color(0.22323924, 0.3816131, 0.41795823, 1)
 metadata/_edit_lock_ = true
 
 [node name="Player" parent="." unique_id=1449039588 instance=ExtResource("1_e05a3")]
-position = Vector2(546, 291)
+position = Vector2(-96, 87)
 
 [node name="TopBorder" type="RigidBody2D" parent="." unique_id=165280529]
 position = Vector2(576, -10)
@@ -56,8 +56,21 @@ metadata/_edit_group_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RightBorder" unique_id=1620502606]
 shape = SubResource("RectangleShape2D_3cljd")
 
-[node name="Slime" parent="." unique_id=244693939 instance=ExtResource("3_olpmc")]
-position = Vector2(736, 390)
+[node name="PlayerStart" type="Marker2D" parent="." unique_id=2111618889]
+position = Vector2(576, 324)
 
-[node name="EyeBat" parent="." unique_id=1640642918 instance=ExtResource("4_xdvfk")]
-position = Vector2(305, 291)
+[node name="EnemyMarkers" type="Node2D" parent="." unique_id=1455247022]
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="North" type="Marker2D" parent="EnemyMarkers" unique_id=1812318234]
+position = Vector2(576, 100)
+
+[node name="East" type="Marker2D" parent="EnemyMarkers" unique_id=216286083]
+position = Vector2(1052, 324)
+
+[node name="South" type="Marker2D" parent="EnemyMarkers" unique_id=2062287819]
+position = Vector2(576, 548)
+
+[node name="West" type="Marker2D" parent="EnemyMarkers" unique_id=958793418]
+position = Vector2(100, 324)

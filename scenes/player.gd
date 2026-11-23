@@ -103,3 +103,7 @@ func _on_attack_timer_timeout() -> void:
 		get_tree().call_group("bows", "queue_free")
 	
 	can_attack = true
+
+
+func change_position(pos):
+	position = pos
