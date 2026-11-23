@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://bj6bxecuxvrm7" path="res://scenes/player.tscn" id="1_e05a3"]
 [ext_resource type="Script" uid="uid://cudrknk6cmygt" path="res://scenes/arena.gd" id="1_wl4x5"]
+[ext_resource type="PackedScene" uid="uid://cnt1yyiuv6nr1" path="res://scenes/slime.tscn" id="3_olpmc"]
+[ext_resource type="PackedScene" uid="uid://bh8uxwbagidn4" path="res://scenes/eye_bat.tscn" id="4_xdvfk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ypoqg"]
 size = Vector2(1152, 20)
@@ -11,6 +13,8 @@ size = Vector2(20, 648)
 
 [node name="Arena" type="Node" unique_id=1267951707]
 script = ExtResource("1_wl4x5")
+SlimeScene = ExtResource("3_olpmc")
+EyeBatScene = ExtResource("4_xdvfk")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1713201079]
 anchors_preset = 15
@@ -74,3 +78,7 @@ position = Vector2(576, 548)
 
 [node name="West" type="Marker2D" parent="EnemyMarkers" unique_id=958793418]
 position = Vector2(100, 324)
+
+[node name="EnemySpawnTimer" type="Timer" parent="." unique_id=1394284582]
+
+[connection signal="timeout" from="EnemySpawnTimer" to="." method="_on_enemy_spawn_timer_timeout"]

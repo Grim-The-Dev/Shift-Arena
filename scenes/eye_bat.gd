@@ -29,6 +29,9 @@ func take_damage(weapon_damage: float, weapon_type: Global.AttackType):
 			health -= weapon_damage
 			if health <= 0:
 				queue_free()
+				Global.enemies_killed += 1
+				if Global.enemies_killed == Global.enemies_spawned:
+					print("Done")
 
 
 func _on_inv_frame_timer_timeout() -> void:
