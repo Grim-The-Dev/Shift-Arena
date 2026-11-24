@@ -6,6 +6,7 @@ var health = 20.0
 var can_damage: bool
 @export var SPEED = 10000
 var player_node: Node
+var arena_node: Node
 
 func _ready() -> void:
 	add_to_group("enemy")
@@ -31,7 +32,8 @@ func take_damage(weapon_damage: float, weapon_type: Global.AttackType):
 				queue_free()
 				Global.enemies_killed += 1
 				if Global.enemies_killed == Global.enemies_spawned:
-					print("Done")
+					Global.current_wave += 1
+					Global.wave_active = false
 
 
 func _on_inv_frame_timer_timeout() -> void:

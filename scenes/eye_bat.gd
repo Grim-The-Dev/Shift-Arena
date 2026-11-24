@@ -23,7 +23,7 @@ func _physics_process(delta: float) -> void:
 
 func take_damage(weapon_damage: float, weapon_type: Global.AttackType):
 	if can_damage:
-		can_damage = false
+		#can_damage = false
 		$InvFrameTimer.start()
 		if weapon_type == Global.AttackType.Bow:
 			health -= weapon_damage
@@ -31,7 +31,8 @@ func take_damage(weapon_damage: float, weapon_type: Global.AttackType):
 				queue_free()
 				Global.enemies_killed += 1
 				if Global.enemies_killed == Global.enemies_spawned:
-					print("Done")
+					Global.current_wave += 1
+					Global.wave_active = false
 
 
 func _on_inv_frame_timer_timeout() -> void:
