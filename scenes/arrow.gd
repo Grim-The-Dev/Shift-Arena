@@ -10,6 +10,7 @@ var weapon_type = Global.AttackType.Bow
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemy"):
 		body.take_damage(damage, weapon_type)
+		queue_free()
 
 
 func _process(delta: float) -> void:

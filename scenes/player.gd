@@ -12,6 +12,7 @@ const DOWN_DIR = Vector2(0.0, 1.0)
 
 var current_weapon
 var can_attack = true
+var can_fire = true
 var attack_position: Vector2
 var arrow_position: Vector2
 var arrow_direction: Vector2
@@ -77,7 +78,9 @@ func use_weapon(attack_type: Global.AttackType):
 			
 			add_child(swordslash)
 		
-		elif attack_type == Global.AttackType.Bow:
+		elif attack_type == Global.AttackType.Bow and can_fire:
+			can_fire = false
+			$BowFireTimer.start()
 			var bowfire = BowScene.instantiate()
 			
 			bowfire.position = attack_position
@@ -99,7 +102,7 @@ func use_weapon(attack_type: Global.AttackType):
 #func do_damage():
 	#print("hit")
 
-
+# used to remove the 
 func _on_attack_timer_timeout() -> void:
 	if SwordScene != null:
 		get_tree().call_group("sword_slashes", "queue_free")
@@ -111,3 +114,7 @@ func _on_attack_timer_timeout() -> void:
 
 func change_position(pos):
 	position = pos
+
+
+func _on_bow_fire_timer_timeout() -> void:
+	can_fire = true

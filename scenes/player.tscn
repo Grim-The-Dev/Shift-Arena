@@ -64,4 +64,9 @@ position = Vector2(0, 67)
 wait_time = 0.2
 one_shot = true
 
+[node name="BowFireTimer" type="Timer" parent="." unique_id=2105290804]
+wait_time = 0.6
+one_shot = true
+
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
+[connection signal="timeout" from="BowFireTimer" to="." method="_on_bow_fire_timer_timeout"]
