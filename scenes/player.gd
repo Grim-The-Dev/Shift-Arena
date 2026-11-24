@@ -50,6 +50,9 @@ func _physics_process(delta):
 	
 	move_and_slide()
 	change_weapon()
+
+
+func _input(_event: InputEvent) -> void:
 	use_weapon(current_weapon)
 
 
@@ -83,11 +86,12 @@ func use_weapon(attack_type: Global.AttackType):
 			
 			var arrowfire = ArrowScene.instantiate()
 			
-			arrowfire.position = arrow_position
+			#arrowfire.position = arrow_position
+			arrowfire.global_position = $ArrowFireMarkers.global_position + arrow_position
 			arrowfire.arrow_direction = arrow_direction
 			#arrowfire.hit.connect(do_damage)
 			
-			add_child(arrowfire)
+			get_tree().current_scene.add_child(arrowfire)
 		
 		can_attack = false
 
