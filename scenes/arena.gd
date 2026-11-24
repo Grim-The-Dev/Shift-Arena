@@ -3,15 +3,15 @@ extends Node
 @export var SlimeScene: PackedScene
 @export var EyeBatScene: PackedScene
 var no_of_waves = 3
-var maximum_enemies = 2
+var maximum_enemies = 5
 
 func start_game():
 	$Player.change_position($PlayerStart.position)
 	Global.current_wave = 1
-	#start_waves()
+	start_wave()
 
 
-func start_waves():
+func start_wave():
 	Global.enemies_killed = 0
 	Global.enemies_spawned = 0
 	Global.wave_active = true
@@ -46,7 +46,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if Global.current_wave >= 2 and Global.current_wave <= 3 and not Global.wave_active:
-		start_waves()
+		start_wave()
 
 
 func _on_enemy_spawn_timer_timeout() -> void:

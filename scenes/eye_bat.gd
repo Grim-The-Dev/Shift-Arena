@@ -4,7 +4,7 @@ extends CharacterBody2D
 
 var health = 20.0
 var can_damage: bool
-@export var SPEED = 10000
+@export var SPEED = 8000
 var player_node: Node
 
 func _ready() -> void:
