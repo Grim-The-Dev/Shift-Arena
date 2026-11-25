@@ -22,7 +22,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.22323924, 0.3816131, 0.41795823, 1)
+color = Color(0.52112293, 0.26307392, 0.28661144, 1)
 metadata/_edit_lock_ = true
 
 [node name="Player" parent="." unique_id=1449039588 instance=ExtResource("1_e05a3")]

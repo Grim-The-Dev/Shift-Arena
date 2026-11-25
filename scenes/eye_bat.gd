@@ -4,21 +4,24 @@ extends CharacterBody2D
 
 var health = 20.0
 var can_damage: bool
+var damage = 10
 @export var SPEED = 8000
 var player_node: Node
 
 func _ready() -> void:
 	add_to_group("enemy")
 	can_damage = true
-	player_node = $"../Player"
+	if Global.player_exists:
+		player_node = $"../Player"
 
 
 func _physics_process(delta: float) -> void:
-	var player_pos = player_node.position
-	var target_pos = (player_pos - position).normalized()
-	velocity = target_pos * SPEED * delta
-	#look_at(target_pos)
-	move_and_slide()
+	if Global.player_exists:
+		var player_pos = player_node.position
+		var target_pos = (player_pos - position).normalized()
+		velocity = target_pos * SPEED * delta
+		#look_at(target_pos)
+		move_and_slide()
 
 
 func take_damage(weapon_damage: float, weapon_type: Global.AttackType):
@@ -37,3 +40,8 @@ func take_damage(weapon_damage: float, weapon_type: Global.AttackType):
 
 func _on_inv_frame_timer_timeout() -> void:
 	can_damage = true
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		body.take_damage(damage, position)

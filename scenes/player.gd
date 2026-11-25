@@ -10,18 +10,22 @@ const RIGHT_DIR = Vector2(1.0, 0.0)
 const UP_DIR = Vector2(0.0, -1.0)
 const DOWN_DIR = Vector2(0.0, 1.0)
 
+var health: float = 100.00
 var current_weapon
 var can_attack = true
 var can_fire = true
+var can_damage = true
 var attack_position: Vector2
 var arrow_position: Vector2
 var arrow_direction: Vector2
 
 func _ready() -> void:
+	add_to_group("player")
 	attack_position = $Markers/Right.position
 	arrow_position = $ArrowFireMarkers/Right.position
 	current_weapon = Global.AttackType.Sword
 	arrow_direction = Vector2(1, 0)
+	Global.player_exists = true
 
 func _physics_process(delta):
 	
@@ -102,7 +106,8 @@ func use_weapon(attack_type: Global.AttackType):
 #func do_damage():
 	#print("hit")
 
-# used to remove the 
+
+# used to remove the weapon
 func _on_attack_timer_timeout() -> void:
 	if SwordScene != null:
 		get_tree().call_group("sword_slashes", "queue_free")
@@ -118,3 +123,24 @@ func change_position(pos):
 
 func _on_bow_fire_timer_timeout() -> void:
 	can_fire = true
+
+
+func take_damage(damage: float, enemy_pos: Vector2):
+	if can_damage:
+		can_damage = false
+		$InvFrameTimer.start()
+		
+		$CollisionShape2D.disabled = true
+		
+		health -= damage
+		
+		position = position - enemy_pos
+		
+		if health <= 0:
+			Global.player_exists = false
+			queue_free()
+
+
+func _on_inv_frame_timer_timeout() -> void:
+	can_damage = true
+	$CollisionShape2D.disabled = false
