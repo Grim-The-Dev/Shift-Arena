@@ -50,7 +50,7 @@ func _process(_delta: float) -> void:
 
 
 func _on_enemy_spawn_timer_timeout() -> void:
-	if Global.enemies_spawned < maximum_enemies:
+	if Global.enemies_spawned < maximum_enemies and Global.player_exists:
 		spawn_enemies()
 	else:
 		$EnemySpawnTimer.stop()

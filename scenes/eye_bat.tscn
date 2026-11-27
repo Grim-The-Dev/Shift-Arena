@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bh8uxwbagidn4"]
 
 [ext_resource type="Script" uid="uid://rgp71bkotf71" path="res://scenes/eye_bat.gd" id="1_qcj2f"]
+[ext_resource type="PackedScene" uid="uid://dknuobasqrou" path="res://scenes/health_bar.tscn" id="2_haqsr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rlvnv"]
 size = Vector2(40, 40)
@@ -35,6 +36,12 @@ shape = SubResource("RectangleShape2D_rlvnv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=13999477]
 shape = SubResource("RectangleShape2D_epllh")
+
+[node name="HealthBar" parent="." unique_id=1008480812 instance=ExtResource("2_haqsr")]
+offset_left = -12.0
+offset_top = 21.0
+offset_right = 12.0
+offset_bottom = 28.0
 
 [connection signal="timeout" from="InvFrameTimer" to="." method="_on_inv_frame_timer_timeout"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 # Eyebat enem code
 
-var health = 20.0
+var health = 40.0
 var can_damage: bool
 var damage = 10
 @export var SPEED = 8000

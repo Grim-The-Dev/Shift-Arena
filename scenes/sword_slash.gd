@@ -1,7 +1,7 @@
 extends Node2D
 
 #signal hit
-var damage = 20
+var damage = 10
 var weapon_type = Global.AttackType.Sword
 
 func _on_area_2d_body_entered(body: Node2D) -> void:

@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bwnisoeja178e" path="res://scenes/sword_slash.tscn" id="2_qhqgy"]
 [ext_resource type="PackedScene" uid="uid://brm3vca4xkgkh" path="res://scenes/bow.tscn" id="3_dqkch"]
 [ext_resource type="PackedScene" uid="uid://r77kcbmfik0m" path="res://scenes/arrow.tscn" id="4_qlg0r"]
+[ext_resource type="PackedScene" uid="uid://dknuobasqrou" path="res://scenes/health_bar.tscn" id="6_tuyoq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_epllh"]
 size = Vector2(14, 40)
@@ -70,6 +71,12 @@ one_shot = true
 
 [node name="InvFrameTimer" type="Timer" parent="." unique_id=1803403211]
 one_shot = true
+
+[node name="HealthBar" parent="." unique_id=1008480812 instance=ExtResource("6_tuyoq")]
+offset_left = -15.0
+offset_top = 22.0
+offset_right = 15.0
+offset_bottom = 29.0
 
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
 [connection signal="timeout" from="BowFireTimer" to="." method="_on_bow_fire_timer_timeout"]
