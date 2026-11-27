@@ -130,7 +130,7 @@ func take_damage(damage: float, enemy_pos: Vector2):
 		can_damage = false
 		$InvFrameTimer.start()
 		
-		$CollisionShape2D.disabled = true
+		#$CollisionShape2D.disabled = true
 		
 		health -= damage
 		
@@ -143,4 +143,4 @@ func take_damage(damage: float, enemy_pos: Vector2):
 
 func _on_inv_frame_timer_timeout() -> void:
 	can_damage = true
-	$CollisionShape2D.disabled = false
+	#$CollisionShape2D.disabled = false
