@@ -134,7 +134,7 @@ func take_damage(damage: float, enemy_pos: Vector2):
 		
 		health -= damage
 		
-		#position = position - enemy_pos
+		position += (position - enemy_pos) * 2
 		
 		if health <= 0:
 			Global.player_exists = false

@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cnt1yyiuv6nr1"]
+
+[ext_resource type="Script" uid="uid://dj6vhopwxa5i" path="res://scenes/slime.gd" id="1_371uh"]
+[ext_resource type="PackedScene" uid="uid://dknuobasqrou" path="res://scenes/health_bar.tscn" id="2_p2gj0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q11uu"]
+size = Vector2(40, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_epllh"]
+size = Vector2(54, 54)
+
+[node name="Slime" type="CharacterBody2D" unique_id=1331450628]
+script = ExtResource("1_371uh")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=321101003]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.49019608, 1, 0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1409338952]
+shape = SubResource("RectangleShape2D_q11uu")
+
+[node name="InvFrameTimer" type="Timer" parent="." unique_id=897874044]
+wait_time = 0.5
+one_shot = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1319696830]
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=234202643]
+shape = SubResource("RectangleShape2D_epllh")
+
+[node name="HealthBar" parent="." unique_id=1008480812 instance=ExtResource("2_p2gj0")]
+offset_left = -12.0
+offset_top = 21.0
+offset_right = 12.0
+offset_bottom = 28.0
+
+[connection signal="timeout" from="InvFrameTimer" to="." method="_on_inv_frame_timer_timeout"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -31,6 +31,7 @@ func take_damage(weapon_damage: float, weapon_type: Global.AttackType):
 		$InvFrameTimer.start()
 		if weapon_type == Global.AttackType.Sword:
 			health -= weapon_damage
+			position += (position - player_node.position)
 			if health <= 0:
 				queue_free()
 				Global.enemies_killed += 1
@@ -46,4 +47,6 @@ func _on_inv_frame_timer_timeout() -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		body.take_damage(damage, position)
+		position += (position - player_node.position)
+		SPEED -= 1000
 	
