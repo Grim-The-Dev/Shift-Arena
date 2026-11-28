@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://odb0kuner704"]
+
+[ext_resource type="Script" uid="uid://cmgtb5k20iowl" path="res://scenes/hud.gd" id="1_ahhtf"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1412071620]
+script = ExtResource("1_ahhtf")
+
+[node name="WaveCountLabel" type="Label" parent="." unique_id=1666254721]
+visible = false
+offset_left = 520.0
+offset_top = 302.0
+offset_right = 631.0
+offset_bottom = 347.0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "Wave 1"
+
+[node name="WaveMsgTimer" type="Timer" parent="." unique_id=485700094]
+one_shot = true
+
+[connection signal="timeout" from="WaveMsgTimer" to="." method="_on_wave_msg_timer_timeout"]

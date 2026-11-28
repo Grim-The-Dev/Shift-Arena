@@ -2,11 +2,13 @@ extends CharacterBody2D
 
 # Eyebat enem code
 
-var health = 40.0
+var health = 20.0
 var can_damage: bool
 var damage = 10
 @export var SPEED = 8000
 var player_node: Node
+
+signal wave_done
 
 func _ready() -> void:
 	add_to_group("enemy")
@@ -37,6 +39,7 @@ func take_damage(weapon_damage: float, weapon_type: Global.AttackType):
 				if Global.enemies_killed == Global.enemies_spawned:
 					Global.current_wave += 1
 					Global.wave_active = false
+					wave_done.emit()
 
 
 func _on_inv_frame_timer_timeout() -> void:
@@ -46,5 +49,5 @@ func _on_inv_frame_timer_timeout() -> void:
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		body.take_damage(damage, position)
-		position += (position - player_node.position)
+		position += (position - player_node.position) / 2
 		SPEED -= 1000

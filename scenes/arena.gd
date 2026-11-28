@@ -8,6 +8,7 @@ var maximum_enemies = 5
 func start_game():
 	$Player.change_position($PlayerStart.position)
 	Global.current_wave = 1
+	$HUD.show_wave(Global.current_wave)
 	start_wave()
 
 
@@ -16,6 +17,13 @@ func start_wave():
 	Global.enemies_spawned = 0
 	Global.wave_active = true
 	$EnemySpawnTimer.start()
+
+
+func show_new_wave_text():
+	if Global.current_wave <= 3:
+		$HUD.show_wave(Global.current_wave)
+	else:
+		$HUD.show_wave(0)
 
 
 func spawn_enemies():
@@ -34,6 +42,7 @@ func spawn_enemies():
 	var enemy_spawns = [ $EnemyMarkers/North, $EnemyMarkers/East, $EnemyMarkers/South, $EnemyMarkers/West].pick_random()
 	
 	enemy.position = enemy_spawns.position
+	enemy.wave_done.connect(show_new_wave_text)
 	
 	add_child(enemy)
 	
