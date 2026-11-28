@@ -7,11 +7,9 @@ func show_wave(wave_number: int):
 	else:
 		$WaveCountLabel.text = "Wave " + str(wave_number)
 	
-	print($WaveCountLabel.size)
+	$WaveCountLabel.visible = true
 	
 	reposition_labels()
-	
-	$WaveCountLabel.visible = true
 	
 	$WaveMsgTimer.start()
 
