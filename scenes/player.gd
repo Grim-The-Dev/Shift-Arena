@@ -36,22 +36,22 @@ func _physics_process(delta):
 		$Sprite2D.flip_h = true
 		attack_position = $Markers/Left.position
 		arrow_position = $ArrowFireMarkers/Left.position
-		arrow_direction = Vector2(-1, 0)
+		arrow_direction = LEFT_DIR
 	if input_direction == RIGHT_DIR:
 		$Sprite2D.flip_h = false
 		attack_position = $Markers/Right.position
 		arrow_position = $ArrowFireMarkers/Right.position
-		arrow_direction = Vector2(1, 0)
+		arrow_direction = RIGHT_DIR
 	if input_direction == UP_DIR:
 		$Sprite2D.flip_v = false
 		attack_position = $Markers/Up.position
 		arrow_position = $ArrowFireMarkers/Up.position
-		arrow_direction = Vector2(0, -1)
+		arrow_direction = UP_DIR
 	if input_direction == DOWN_DIR:
 		$Sprite2D.flip_v = true
 		attack_position = $Markers/Down.position
 		arrow_position = $ArrowFireMarkers/Down.position
-		arrow_direction = Vector2(0, 1)
+		arrow_direction = DOWN_DIR
 	
 	move_and_slide()
 	change_weapon()
@@ -96,6 +96,7 @@ func use_weapon(attack_type: Global.AttackType):
 			#arrowfire.position = arrow_position
 			arrowfire.global_position = $ArrowFireMarkers.global_position + arrow_position
 			arrowfire.arrow_direction = arrow_direction
+			arrowfire.change_rotation()
 			#arrowfire.hit.connect(do_damage)
 			
 			get_tree().current_scene.add_child(arrowfire)

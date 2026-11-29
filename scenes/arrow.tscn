@@ -9,7 +9,7 @@ size = Vector2(20, 10)
 [node name="Arrow" type="Node2D" unique_id=1729697190 groups=["arrows"]]
 script = ExtResource("1_umosx")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=260927738]
+[node name="ArrowSprite" type="Sprite2D" parent="." unique_id=260927738]
 texture_filter = 1
 rotation = 0.7853982
 scale = Vector2(1.5, 1.5)
