@@ -6,6 +6,7 @@ var no_of_waves = 3
 var maximum_enemies = 4
 
 func start_game():
+	$Music.play()
 	$Player.change_position($PlayerStart.position)
 	Global.current_wave = 1
 	$HUD.show_wave(Global.current_wave)
@@ -20,7 +21,8 @@ func start_wave():
 
 
 func game_over():
-	return
+	$Music.stop()
+	$GameOverSound.play()
 
 
 func show_new_wave_text():
