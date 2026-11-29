@@ -1,14 +1,98 @@
 [gd_scene format=3 uid="uid://bj6bxecuxvrm7"]
 
 [ext_resource type="Script" uid="uid://coa2t1h7wtuuu" path="res://scenes/player.gd" id="1_3vyb7"]
-[ext_resource type="Texture2D" uid="uid://bev202d6qfuw2" path="res://assets/Sprite-0002.png" id="2_g2els"]
 [ext_resource type="PackedScene" uid="uid://bwnisoeja178e" path="res://scenes/sword_slash.tscn" id="2_qhqgy"]
 [ext_resource type="PackedScene" uid="uid://brm3vca4xkgkh" path="res://scenes/bow.tscn" id="3_dqkch"]
 [ext_resource type="PackedScene" uid="uid://r77kcbmfik0m" path="res://scenes/arrow.tscn" id="4_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://co2qj1xw1h88n" path="res://assets/adventurer-Sheet.png" id="5_tuyoq"]
 [ext_resource type="PackedScene" uid="uid://dknuobasqrou" path="res://scenes/health_bar.tscn" id="6_tuyoq"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_epllh"]
-size = Vector2(14, 40)
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
+atlas = ExtResource("5_tuyoq")
+region = Rect2(0, 0, 50, 37)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
+atlas = ExtResource("5_tuyoq")
+region = Rect2(50, 0, 50, 37)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
+atlas = ExtResource("5_tuyoq")
+region = Rect2(100, 0, 50, 37)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
+atlas = ExtResource("5_tuyoq")
+region = Rect2(150, 0, 50, 37)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
+atlas = ExtResource("5_tuyoq")
+region = Rect2(50, 37, 50, 37)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
+atlas = ExtResource("5_tuyoq")
+region = Rect2(100, 37, 50, 37)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3v2ag"]
+atlas = ExtResource("5_tuyoq")
+region = Rect2(150, 37, 50, 37)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jej6c"]
+atlas = ExtResource("5_tuyoq")
+region = Rect2(200, 37, 50, 37)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1ej7"]
+atlas = ExtResource("5_tuyoq")
+region = Rect2(250, 37, 50, 37)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oprun"]
+atlas = ExtResource("5_tuyoq")
+region = Rect2(300, 37, 50, 37)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_epllh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjrip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smehm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur7pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4r1p")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tuyoq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2wvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3v2ag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jej6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1ej7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oprun")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rivji"]
+radius = 13.0
+height = 68.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1449039588]
 collision_mask = 3
@@ -17,49 +101,50 @@ SwordScene = ExtResource("2_qhqgy")
 BowScene = ExtResource("3_dqkch")
 ArrowScene = ExtResource("4_qlg0r")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=912911701]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1430363818]
 texture_filter = 1
-scale = Vector2(1, 1.25)
-texture = ExtResource("2_g2els")
+scale = Vector2(1.9200001, 1.945946)
+sprite_frames = SubResource("SpriteFrames_epllh")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.06666268
 metadata/_edit_lock_ = true
-metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1224779038]
-shape = SubResource("RectangleShape2D_epllh")
+shape = SubResource("CapsuleShape2D_rivji")
 metadata/_edit_lock_ = true
-metadata/_edit_group_ = true
 
 [node name="Markers" type="Node2D" parent="." unique_id=210153143]
 metadata/_edit_lock_ = true
 metadata/_edit_group_ = true
 
 [node name="Left" type="Marker2D" parent="Markers" unique_id=1889180259]
-position = Vector2(-27, 0)
+position = Vector2(-37, 0)
 
 [node name="Right" type="Marker2D" parent="Markers" unique_id=1009004114]
-position = Vector2(27, 0)
+position = Vector2(33, 0)
 
 [node name="Up" type="Marker2D" parent="Markers" unique_id=1019170606]
-position = Vector2(0, -37)
+position = Vector2(0, -44)
 
 [node name="Down" type="Marker2D" parent="Markers" unique_id=570923115]
-position = Vector2(0, 37)
+position = Vector2(0, 58)
 
 [node name="ArrowFireMarkers" type="Node2D" parent="." unique_id=1535450429]
 metadata/_edit_lock_ = true
 metadata/_edit_group_ = true
 
 [node name="Left" type="Marker2D" parent="ArrowFireMarkers" unique_id=802387799]
-position = Vector2(-57, 0)
+position = Vector2(-67, 0)
 
 [node name="Right" type="Marker2D" parent="ArrowFireMarkers" unique_id=1889281137]
-position = Vector2(57, 0)
+position = Vector2(63, 0)
 
 [node name="Up" type="Marker2D" parent="ArrowFireMarkers" unique_id=2008355296]
-position = Vector2(0, -67)
+position = Vector2(0, -74)
 
 [node name="Down" type="Marker2D" parent="ArrowFireMarkers" unique_id=1327801057]
-position = Vector2(0, 67)
+position = Vector2(0, 88)
 
 [node name="AttackTimer" type="Timer" parent="." unique_id=1379827702]
 wait_time = 0.2
@@ -74,9 +159,16 @@ one_shot = true
 
 [node name="HealthBar" parent="." unique_id=1008480812 instance=ExtResource("6_tuyoq")]
 offset_left = -15.0
-offset_top = 22.0
+offset_top = 39.0
 offset_right = 15.0
-offset_bottom = 29.0
+offset_bottom = 46.0
+metadata/_edit_lock_ = true
+
+[node name="CrossHair" type="ColorRect" parent="." unique_id=1204708279]
+offset_left = 32.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 1.0
 
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
 [connection signal="timeout" from="BowFireTimer" to="." method="_on_bow_fire_timer_timeout"]

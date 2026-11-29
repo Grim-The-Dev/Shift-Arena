@@ -32,26 +32,35 @@ func _physics_process(delta):
 	var input_direction = Input.get_vector("left", "right", "up", "down")
 	velocity = input_direction * SPEED * delta
 	
+	if velocity != Vector2.ZERO:
+		$AnimatedSprite2D.play("run")
+	else:
+		$AnimatedSprite2D.play("idle")
+	
 	if input_direction == LEFT_DIR:
-		$Sprite2D.flip_h = true
+		$AnimatedSprite2D.flip_h = true
 		attack_position = $Markers/Left.position
 		arrow_position = $ArrowFireMarkers/Left.position
 		arrow_direction = LEFT_DIR
+		$CrossHair.position = $Markers/Left.position
 	if input_direction == RIGHT_DIR:
-		$Sprite2D.flip_h = false
+		$AnimatedSprite2D.flip_h = false
 		attack_position = $Markers/Right.position
 		arrow_position = $ArrowFireMarkers/Right.position
 		arrow_direction = RIGHT_DIR
+		$CrossHair.position = $Markers/Right.position
 	if input_direction == UP_DIR:
-		$Sprite2D.flip_v = false
+		#$AnimatedSprite2D.flip_v = false
 		attack_position = $Markers/Up.position
 		arrow_position = $ArrowFireMarkers/Up.position
 		arrow_direction = UP_DIR
+		$CrossHair.position = $Markers/Up.position
 	if input_direction == DOWN_DIR:
-		$Sprite2D.flip_v = true
+		#$AnimatedSprite2D.flip_v = true
 		attack_position = $Markers/Down.position
 		arrow_position = $ArrowFireMarkers/Down.position
 		arrow_direction = DOWN_DIR
+		$CrossHair.position = $Markers/Down.position
 	
 	move_and_slide()
 	change_weapon()
@@ -97,6 +106,7 @@ func use_weapon(attack_type: Global.AttackType):
 			var bowfire = BowScene.instantiate()
 			
 			bowfire.position = attack_position
+			bowfire.change_direction(arrow_direction)
 			
 			add_child(bowfire)
 			
