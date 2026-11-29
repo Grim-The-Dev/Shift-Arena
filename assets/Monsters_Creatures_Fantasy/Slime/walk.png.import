@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1d60n5wmy4ru"
-path="res://.godot/imported/rat-death.png-ad4f7f504b9059872a736057a863c124.ctex"
+uid="uid://d22r5s2oc16wt"
+path="res://.godot/imported/walk.png-b34296931385c0f65a5afbd1a4a54032.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Monsters Creatures Fantasy 2/Rat/rat-death.png"
-dest_files=["res://.godot/imported/rat-death.png-ad4f7f504b9059872a736057a863c124.ctex"]
+source_file="res://assets/Monsters_Creatures_Fantasy/Slime/walk.png"
+dest_files=["res://.godot/imported/walk.png-b34296931385c0f65a5afbd1a4a54032.ctex"]
 
 [params]
 

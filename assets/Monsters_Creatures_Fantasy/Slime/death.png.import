@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dbgqan3uoo2tq"
-path="res://.godot/imported/attack_2.png-c156e0944dbdf4ed4ae7931273284129.ctex"
+uid="uid://croj02br0mk1q"
+path="res://.godot/imported/death.png-f8570f88fd754d4cf41ad5066a7a0443.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Monsters Creatures Fantasy 2/Mimic/attack_2.png"
-dest_files=["res://.godot/imported/attack_2.png-c156e0944dbdf4ed4ae7931273284129.ctex"]
+source_file="res://assets/Monsters_Creatures_Fantasy/Slime/death.png"
+dest_files=["res://.godot/imported/death.png-f8570f88fd754d4cf41ad5066a7a0443.ctex"]
 
 [params]
 
