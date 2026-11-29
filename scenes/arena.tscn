@@ -306,4 +306,6 @@ stream = SubResource("AudioStreamOggVorbis_dpxgc")
 [node name="GameOverSound" type="AudioStreamPlayer2D" parent="." unique_id=1445058659]
 stream = ExtResource("8_oexds")
 
+[connection signal="game_over" from="Player" to="." method="game_over"]
 [connection signal="timeout" from="EnemySpawnTimer" to="." method="_on_enemy_spawn_timer_timeout"]
+[connection signal="start_game" from="HUD" to="." method="start_game"]

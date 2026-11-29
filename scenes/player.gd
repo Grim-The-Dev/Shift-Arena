@@ -19,6 +19,8 @@ var attack_position: Vector2
 var arrow_position: Vector2
 var arrow_direction: Vector2
 
+signal game_over
+
 func _ready() -> void:
 	add_to_group("player")
 	attack_position = $Markers/Right.position
@@ -142,6 +144,9 @@ func _on_attack_timer_timeout() -> void:
 
 func change_position(pos):
 	position = pos
+	health = 100.0
+	self.show()
+	Global.player_exists = true
 
 
 func _on_bow_fire_timer_timeout() -> void:
@@ -158,11 +163,12 @@ func take_damage(damage: float, enemy_pos: Vector2):
 		$DamagedSound.play()
 		health -= damage
 		
-		position += (position - enemy_pos) * 2
+		position += (position - enemy_pos) * 1.5
 		
 		if health <= 0:
 			Global.player_exists = false
-			queue_free()
+			hide()
+			game_over.emit()
 
 
 func _on_inv_frame_timer_timeout() -> void:

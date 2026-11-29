@@ -24,6 +24,7 @@ func start_wave():
 
 func game_over():
 	$Music.stop()
+	$HUD.show_game_over(false)
 	$GameOverSound.play()
 
 
@@ -57,8 +58,8 @@ func spawn_enemies():
 	Global.enemies_spawned += 1
 
 
-func _ready() -> void:
-	start_game()
+#func _ready() -> void:
+	#start_game()
 
 
 func _process(_delta: float) -> void:

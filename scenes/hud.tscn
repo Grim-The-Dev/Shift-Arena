@@ -1,6 +1,38 @@
 [gd_scene format=3 uid="uid://odb0kuner704"]
 
 [ext_resource type="Script" uid="uid://cmgtb5k20iowl" path="res://scenes/hud.gd" id="1_ahhtf"]
+[ext_resource type="Texture2D" uid="uid://b3065ydy20ox8" path="res://assets/Monsters_Creatures_Fantasy/Slime/idle.png" id="2_5ysmq"]
+[ext_resource type="Texture2D" uid="uid://comnsyatebjho" path="res://assets/Monsters_Creatures_Fantasy/Flying eye/Flight.png" id="3_6fi6k"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uo2fv"]
+atlas = ExtResource("2_5ysmq")
+region = Rect2(0, 0, 156, 156)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_epllh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uo2fv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_047uy"]
+atlas = ExtResource("3_6fi6k")
+region = Rect2(0, 0, 150, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q11uu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_047uy")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="HUD" type="CanvasLayer" unique_id=1412071620]
 script = ExtResource("1_ahhtf")
@@ -18,4 +50,49 @@ text = "Wave 1"
 [node name="WaveMsgTimer" type="Timer" parent="." unique_id=485700094]
 one_shot = true
 
+[node name="TitleLabel" type="Label" parent="." unique_id=1147585918]
+offset_left = 238.0
+offset_top = 247.0
+offset_right = 410.0
+offset_bottom = 292.0
+theme_override_font_sizes/font_size = 32
+text = "Shift Arena"
+
+[node name="StartButton" type="Button" parent="." unique_id=1234158437]
+offset_left = 283.0
+offset_top = 297.5
+offset_right = 366.0
+offset_bottom = 350.5
+theme_override_font_sizes/font_size = 32
+text = "Start"
+
+[node name="Tutorial" type="Node2D" parent="." unique_id=1893275353]
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="WeaponChange" type="Label" parent="Tutorial" unique_id=1887987712]
+offset_left = 165.0
+offset_top = 364.0
+offset_right = 487.0
+offset_bottom = 387.0
+text = "Use 'Shift' key to change the weapon type"
+
+[node name="Slime" type="AnimatedSprite2D" parent="Tutorial" unique_id=515703834]
+position = Vector2(255, 432)
+sprite_frames = SubResource("SpriteFrames_epllh")
+
+[node name="Label" type="Label" parent="Tutorial" unique_id=108833394]
+offset_left = 277.0
+offset_top = 420.0
+offset_right = 339.0
+offset_bottom = 495.0
+text = " - Sword to kill Slimes
+
+ - Bow to kill Eye Bats"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Tutorial" unique_id=1771356407]
+position = Vector2(251, 478)
+sprite_frames = SubResource("SpriteFrames_q11uu")
+
 [connection signal="timeout" from="WaveMsgTimer" to="." method="_on_wave_msg_timer_timeout"]
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
