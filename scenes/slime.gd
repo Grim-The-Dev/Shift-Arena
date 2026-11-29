@@ -46,6 +46,7 @@ func take_damage(weapon_damage: float, weapon_type: Global.AttackType):
 			health -= weapon_damage
 			position += (position - player_node.position)
 			if health <= 0:
+				$DeathSound.play()
 				queue_free()
 				Global.enemies_killed += 1
 				if Global.enemies_killed == Global.enemies_spawned:

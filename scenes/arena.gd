@@ -19,6 +19,10 @@ func start_wave():
 	$EnemySpawnTimer.start()
 
 
+func game_over():
+	return
+
+
 func show_new_wave_text():
 	if Global.current_wave <= 3:
 		$HUD.show_wave(Global.current_wave)

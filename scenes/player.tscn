@@ -6,6 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://r77kcbmfik0m" path="res://scenes/arrow.tscn" id="4_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://co2qj1xw1h88n" path="res://assets/adventurer-Sheet.png" id="5_tuyoq"]
 [ext_resource type="PackedScene" uid="uid://dknuobasqrou" path="res://scenes/health_bar.tscn" id="6_tuyoq"]
+[ext_resource type="AudioStream" uid="uid://drykoh1sk3ae2" path="res://assets/RPG_Essentials_Free/12_Player_Movement_SFX/56_Attack_03.wav" id="7_smehm"]
+[ext_resource type="AudioStream" uid="uid://br5blp7lafhi6" path="res://assets/RPG_Essentials_Free/10_UI_Menu_SFX/070_Equip_10.wav" id="8_ur7pv"]
+[ext_resource type="AudioStream" uid="uid://dku0p0dosyb6r" path="res://assets/RPG_Essentials_Free/12_Player_Movement_SFX/61_Hit_03.wav" id="8_y4r1p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
 atlas = ExtResource("5_tuyoq")
@@ -169,6 +172,15 @@ offset_left = 32.0
 offset_top = -1.0
 offset_right = 34.0
 offset_bottom = 1.0
+
+[node name="AttackSound" type="AudioStreamPlayer2D" parent="." unique_id=744841364]
+stream = ExtResource("7_smehm")
+
+[node name="DamagedSound" type="AudioStreamPlayer2D" parent="." unique_id=988978677]
+stream = ExtResource("8_y4r1p")
+
+[node name="ChangeWeapon" type="AudioStreamPlayer2D" parent="." unique_id=611319085]
+stream = ExtResource("8_ur7pv")
 
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
 [connection signal="timeout" from="BowFireTimer" to="." method="_on_bow_fire_timer_timeout"]

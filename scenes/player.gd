@@ -72,6 +72,7 @@ func _input(_event: InputEvent) -> void:
 
 func change_weapon():
 	if Input.is_action_just_pressed("change_weapon") and can_attack:
+		$ChangeWeapon.play()
 		if current_weapon == Global.AttackType.Sword:
 			current_weapon = Global.AttackType.Bow
 		elif current_weapon == Global.AttackType.Bow:
@@ -81,6 +82,8 @@ func change_weapon():
 func use_weapon(attack_type: Global.AttackType):
 	if Input.is_action_just_pressed("attack") and can_attack:
 		$AttackTimer.start()
+		
+		$AttackSound.play()
 		
 		if attack_type == Global.AttackType.Sword:
 			var swordslash = SwordScene.instantiate()
@@ -152,6 +155,7 @@ func take_damage(damage: float, enemy_pos: Vector2):
 		
 		#$CollisionShape2D.disabled = true
 		
+		$DamagedSound.play()
 		health -= damage
 		
 		position += (position - enemy_pos) * 2
