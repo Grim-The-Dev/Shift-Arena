@@ -11,6 +11,7 @@ func start_game():
 	Global.current_wave = 1
 	Global.maximum_enemies = maximum_enemies
 	$HUD.show_wave(Global.current_wave)
+	get_tree().call_group("enemy", "queue_free")
 	start_wave()
 
 

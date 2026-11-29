@@ -4,7 +4,7 @@ extends CharacterBody2D
 
 var health = 20.0
 var can_damage: bool
-var damage = 10
+var damage = 20
 @export var SPEED = 7000
 var player_node: Node
 var animated_sprite: AnimatedSprite2D
