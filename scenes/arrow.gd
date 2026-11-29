@@ -2,7 +2,7 @@ extends Node2D
 
 
 #signal hit
-var speed = 400
+var speed = 1000
 var damage = 20
 @export var arrow_direction: Vector2 = Vector2(1, 0)
 var weapon_type = Global.AttackType.Bow

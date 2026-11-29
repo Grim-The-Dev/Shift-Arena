@@ -7,12 +7,14 @@ var can_damage: bool
 var damage = 10
 @export var SPEED = 8000
 var player_node: Node
+var animated_sprite: AnimatedSprite2D
 
 signal wave_done
 
 func _ready() -> void:
 	add_to_group("enemy")
 	can_damage = true
+	animated_sprite = $AnimatedSprite2D
 	if Global.player_exists:
 		player_node = $"../Player"
 
@@ -28,6 +30,7 @@ func _physics_process(delta: float) -> void:
 
 func take_damage(weapon_damage: float, weapon_type: Global.AttackType):
 	if can_damage:
+		animated_sprite.play("takehit")
 		#can_damage = false
 		$InvFrameTimer.start()
 		if weapon_type == Global.AttackType.Bow:
