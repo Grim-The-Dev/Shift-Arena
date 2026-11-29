@@ -19,5 +19,5 @@ func _on_wave_msg_timer_timeout() -> void:
 
 
 func reposition_labels():
-	$WaveCountLabel.position.x = (1152 - $WaveCountLabel.size.x) / 2
+	$WaveCountLabel.position.x = (648 - $WaveCountLabel.size.x) / 2
 	$WaveCountLabel.position.y = (648 - $WaveCountLabel.size.y) / 2

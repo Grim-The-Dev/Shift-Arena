@@ -9,7 +9,7 @@ func start_game():
 	$Player.change_position($PlayerStart.position)
 	Global.current_wave = 1
 	$HUD.show_wave(Global.current_wave)
-	#start_wave()
+	start_wave()
 
 
 func start_wave():
