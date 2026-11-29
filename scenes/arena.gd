@@ -3,7 +3,7 @@ extends Node
 @export var SlimeScene: PackedScene
 @export var EyeBatScene: PackedScene
 var no_of_waves = 3
-var maximum_enemies = 5
+var maximum_enemies = 4
 
 func start_game():
 	$Player.change_position($PlayerStart.position)
@@ -23,7 +23,7 @@ func show_new_wave_text():
 	if Global.current_wave <= 3:
 		$HUD.show_wave(Global.current_wave)
 	else:
-		$HUD.show_wave(0)
+		$HUD.show_wave(0) # When wave is done
 
 
 func spawn_enemies():

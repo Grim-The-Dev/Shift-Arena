@@ -2,7 +2,7 @@ extends CanvasLayer
 
 
 func show_wave(wave_number: int):
-	if wave_number == 0:
+	if wave_number == 0: # When wave is done
 		$WaveCountLabel.text = "Waves All Done"
 	else:
 		$WaveCountLabel.text = "Wave " + str(wave_number)
