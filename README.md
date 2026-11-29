@@ -22,4 +22,6 @@ https://skulitom.itch.io/sword-slash-pixel-fx
 Player Sprite
 https://rvros.itch.io/animated-pixel-hero
 
-
+Sounds
+https://leohpaz.itch.io/rpg-essentials-sfx-free , 
+from the official Godot 2D tutorial
