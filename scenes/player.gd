@@ -78,6 +78,15 @@ func use_weapon(attack_type: Global.AttackType):
 			
 			swordslash.position = attack_position
 			
+			if attack_position == $Markers/Left.position:
+				swordslash.change_sword_direction(Global.SwordDirection.Left)
+			if attack_position == $Markers/Right.position:
+				swordslash.change_sword_direction(Global.SwordDirection.Right)
+			if attack_position == $Markers/Up.position:
+				swordslash.change_sword_direction(Global.SwordDirection.Top)
+			if attack_position == $Markers/Down.position:
+				swordslash.change_sword_direction(Global.SwordDirection.Bottom)
+			
 			#swordslash.hit.connect(do_damage)
 			
 			add_child(swordslash)

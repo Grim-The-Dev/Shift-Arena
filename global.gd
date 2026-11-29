@@ -11,6 +11,13 @@ enum EnemyType {
 	Cyclops = 2
 }
 
+enum SwordDirection {
+	Top = 0,
+	Bottom = 1,
+	Right = 2,
+	Left = 3
+}
+
 var enemies_killed: int
 var enemies_spawned: int
 var current_wave: int

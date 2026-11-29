@@ -1,24 +1,142 @@
 [gd_scene format=3 uid="uid://bwnisoeja178e"]
 
 [ext_resource type="Script" uid="uid://b5df1cyvdrpbc" path="res://scenes/sword_slash.gd" id="1_0mfkk"]
+[ext_resource type="Texture2D" uid="uid://sscg026jl0de" path="res://assets/sword-slash-pixel-fx-v1/sheets/fx-slash.png" id="2_e3omh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nenib"]
+atlas = ExtResource("2_e3omh")
+region = Rect2(0, 64, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5cnmm"]
+atlas = ExtResource("2_e3omh")
+region = Rect2(80, 64, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yfsmo"]
+atlas = ExtResource("2_e3omh")
+region = Rect2(160, 64, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sepdu"]
+atlas = ExtResource("2_e3omh")
+region = Rect2(240, 64, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gavj1"]
+atlas = ExtResource("2_e3omh")
+region = Rect2(320, 64, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1fd1"]
+atlas = ExtResource("2_e3omh")
+region = Rect2(400, 64, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_56sye"]
+atlas = ExtResource("2_e3omh")
+region = Rect2(480, 64, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ocxsq"]
+atlas = ExtResource("2_e3omh")
+region = Rect2(560, 64, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_poi84"]
+atlas = ExtResource("2_e3omh")
+region = Rect2(0, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kukv0"]
+atlas = ExtResource("2_e3omh")
+region = Rect2(80, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7bbu2"]
+atlas = ExtResource("2_e3omh")
+region = Rect2(160, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epp4y"]
+atlas = ExtResource("2_e3omh")
+region = Rect2(240, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u3jtn"]
+atlas = ExtResource("2_e3omh")
+region = Rect2(320, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kbrx0"]
+atlas = ExtResource("2_e3omh")
+region = Rect2(400, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2dnw4"]
+atlas = ExtResource("2_e3omh")
+region = Rect2(480, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vafn3"]
+atlas = ExtResource("2_e3omh")
+region = Rect2(560, 0, 80, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_epllh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nenib")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5cnmm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yfsmo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sepdu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gavj1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1fd1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_56sye")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ocxsq")
+}],
+"loop": 1,
+"name": &"right",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_poi84")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kukv0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7bbu2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epp4y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u3jtn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kbrx0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2dnw4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vafn3")
+}],
+"loop": 1,
+"name": &"top",
+"speed": 10.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_epllh"]
+size = Vector2(34, 60)
 
 [node name="SwordSlash" type="Node2D" unique_id=671936842 groups=["sword_slashes"]]
 script = ExtResource("1_0mfkk")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1114264918]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -10.0
-offset_top = -10.0
-offset_right = 10.0
-offset_bottom = 10.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2084069154]
+sprite_frames = SubResource("SpriteFrames_epllh")
+animation = &"right"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=787247415]
 
