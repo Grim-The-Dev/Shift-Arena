@@ -9,6 +9,7 @@ func start_game():
 	$Music.play()
 	$Player.change_position($PlayerStart.position)
 	Global.current_wave = 1
+	Global.maximum_enemies = maximum_enemies
 	$HUD.show_wave(Global.current_wave)
 	start_wave()
 

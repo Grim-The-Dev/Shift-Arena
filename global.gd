@@ -20,6 +20,7 @@ enum SwordDirection {
 
 var enemies_killed: int
 var enemies_spawned: int
+var maximum_enemies: int
 var current_wave: int
 var wave_active: bool
 var player_exists: bool

@@ -49,7 +49,7 @@ func take_damage(weapon_damage: float, weapon_type: Global.AttackType):
 				$DeathSound.play()
 				queue_free()
 				Global.enemies_killed += 1
-				if Global.enemies_killed == Global.enemies_spawned:
+				if Global.enemies_killed == Global.maximum_enemies:
 					Global.current_wave += 1
 					Global.wave_active = false
 					wave_done.emit()
