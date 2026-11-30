@@ -35,7 +35,9 @@ func take_damage(weapon_damage: float, weapon_type: Global.AttackType):
 		$InvFrameTimer.start()
 		if weapon_type == Global.AttackType.Bow:
 			health -= weapon_damage
-			position += (position - player_node.position)
+			#position += (position - player_node.position)
+			var knockback = position - player_node.position
+			move_and_collide(knockback)
 			if health <= 0:
 				$DeathSound.play()
 				queue_free()

@@ -163,7 +163,9 @@ func take_damage(damage: float, enemy_pos: Vector2):
 		$DamagedSound.play()
 		health -= damage
 		
-		position += (position - enemy_pos) * 1.5
+		#position += (position - enemy_pos) * 1.5
+		var knockback = (position - enemy_pos) * 1.5
+		move_and_collide(knockback)
 		
 		if health <= 0:
 			Global.player_exists = false

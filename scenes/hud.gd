@@ -5,6 +5,7 @@ signal start_game
 func show_wave(wave_number: int):
 	if wave_number == 0: # When wave is done
 		show_game_over(true)
+		return
 	else:
 		$WaveCountLabel.text = "Wave " + str(wave_number)
 	
